@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import * as echarts from 'echarts/core'
-import { BarChart, LineChart } from 'echarts/charts'
+import { BarChart, LineChart, PieChart } from 'echarts/charts'
 import { GridComponent } from 'echarts/components'
 import { SVGRenderer } from 'echarts/renderers'
 import ReactEChartsCore from 'echarts-for-react/lib/core'
 import type { EChartsOption } from 'echarts'
 
-echarts.use([GridComponent, BarChart, LineChart, SVGRenderer])
+echarts.use([GridComponent, BarChart, LineChart, PieChart, SVGRenderer])
 
 function readTheme(element: HTMLElement) {
   const styles = getComputedStyle(element)
@@ -18,6 +18,8 @@ function readTheme(element: HTMLElement) {
     line: color('line'),
     warm: color('warm'),
     hot: color('hot'),
+    automation: color('automation'),
+    otherReplies: color('other-replies'),
     warmSoft: color('accent-soft'),
     hotSoft: color('hot-soft'),
   }

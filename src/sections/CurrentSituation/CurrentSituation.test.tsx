@@ -57,12 +57,13 @@ it('меняет показатели и сводку, сохраняя пока
   expect(screen.getByText('18 в день')).toBeVisible()
 })
 
-it('показывает точные расчёты за день по запросу', async () => {
-  const user = userEvent.setup()
+it('показывает короткие подписи команды без кнопки с расчётами', () => {
   render(<CurrentSituation />)
-  const button = screen.getByRole('button', { name: 'Как рассчитаны показатели команды' })
-  await user.click(button)
-  expect(button).toHaveAccessibleDescription(/9,2 × 6,2 = 57,04.*883,2.*1\s085,6.*128 минут/)
-  await user.keyboard('{Escape}')
-  expect(button).toHaveAttribute('aria-expanded', 'false')
+  const team = within(screen.getByRole('figure', { name: 'Текущая аутсорсинговая команда' }))
+  for (const label of ['чел/час', 'звонков', 'сообщений']) {
+    expect(team.getByText(label)).toBeVisible()
+  }
+  expect(
+    team.queryByRole('button', { name: /рассчитаны показатели команды/ }),
+  ).not.toBeInTheDocument()
 })

@@ -1,0 +1,129 @@
+.section,
+.metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --chart-height: 10rem;
+}
+
+.median {
+  composes: panel from '../../components/layout.module.css';
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.median p {
+  color: var(--muted);
+  font-size: var(--small);
+  max-width: 38ch;
+}
+
+.time {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: var(--chart-height);
+  color: var(--deficit);
+  font-size: var(--title);
+  line-height: 1.2;
+  letter-spacing: var(--tight);
+}
+
+.clock {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--deficit-soft);
+}
+
+.chart {
+  height: var(--chart-height);
+  position: relative;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--section-title);
+  letter-spacing: var(--tight);
+  pointer-events: none;
+}
+
+.legend {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend b {
+  color: var(--ink);
+}
+
+.legend i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.inner {
+  border: 3px solid var(--hot);
+}
+
+.outer {
+  border: 3px solid var(--warm);
+}
+
+.automated {
+  background: var(--automation);
+}
+
+.other {
+  background: var(--other-replies);
+}
+
+@media (max-width: 59rem) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .median {
+    grid-column: 1 / -1;
+  }
+
+  .time {
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    min-height: auto;
+  }
+
+  .median p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

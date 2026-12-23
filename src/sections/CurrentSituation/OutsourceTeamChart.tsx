@@ -70,7 +70,6 @@ function flowOptions(theme: ChartTheme): EChartsOption {
   }
 }
 
-
 export function OutsourceTeamChart() {
   return (
     <ChartContainer

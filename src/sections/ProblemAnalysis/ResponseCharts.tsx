@@ -67,6 +67,7 @@ function automationOptions(theme: ChartTheme, width: number): EChartsOption {
         type: 'pie',
         silent: true,
         radius: compact ? ['45%', '71%'] : ['55%', '90%'],
+        itemStyle: { borderColor: theme.surface, borderWidth: 2 },
         label: {
           position: 'outside',
           formatter: '{d}%',

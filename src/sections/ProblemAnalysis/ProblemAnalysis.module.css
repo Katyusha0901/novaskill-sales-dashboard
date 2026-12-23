@@ -44,8 +44,13 @@
   background: var(--deficit-soft);
 }
 
+.metrics figure {
+  container-type: inline-size;
+}
+
 .chart {
-  height: var(--chart-height);
+  /* Оставляем место для выносных подписей при увеличенном тексте. */
+  height: min(var(--chart-height), 54cqi);
   position: relative;
 }
 
@@ -75,6 +80,7 @@
 }
 
 .legend b {
+  flex: none;
   color: var(--ink);
 }
 

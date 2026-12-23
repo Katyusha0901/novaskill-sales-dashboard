@@ -33,10 +33,6 @@ export function StaffingCards() {
           caption={`Базовый штат + ${reserve} на отпуска и болезни`}
         />
       </div>
-      <p className={styles.note}>
-        Резерв {reserve} — допущение для расчёта. Усиление команды в дни запусков нужно оценить
-        отдельно.
-      </p>
     </section>
   )
 }

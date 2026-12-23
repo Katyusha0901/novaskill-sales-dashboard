@@ -1,4 +1,5 @@
 .calculator {
+  container-type: inline-size;
   composes: panel from '../../components/layout.module.css';
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -221,10 +222,17 @@
   font-weight: 450;
 }
 
-@media (max-width: 54rem) {
+@container (max-width: 49rem) {
   .parameters,
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 17rem) {
+  .parameters,
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

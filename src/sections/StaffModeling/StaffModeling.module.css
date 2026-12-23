@@ -23,6 +23,7 @@
 }
 
 .comparison {
+  container-type: inline-size;
   composes: panel from '../../components/layout.module.css';
 }
 
@@ -99,7 +100,7 @@
 
   .comparison table,
   .comparison span {
-    font-size: 0.8125rem;
+    font-size: min(0.875rem, 4.4cqi);
   }
 
   .comparison th:first-child {

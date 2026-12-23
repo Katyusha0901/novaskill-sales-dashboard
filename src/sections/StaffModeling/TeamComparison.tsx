@@ -49,10 +49,6 @@ export function TeamComparison() {
           </tr>
         </tbody>
       </table>
-      <p id="comparison-note" className={styles.note}>
-        У подрядчика указана средняя смена, у своего отдела — расчётный минимум. Будущая скорость
-        ответа и конверсия неизвестны.
-      </p>
     </div>
   )
 }

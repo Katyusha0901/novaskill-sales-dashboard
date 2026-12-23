@@ -14,6 +14,7 @@ function readTheme(element: HTMLElement) {
   return {
     font: styles.fontFamily,
     ink: color('ink'),
+    surface: color('surface'),
     muted: color('muted'),
     line: color('line'),
     warm: color('warm'),

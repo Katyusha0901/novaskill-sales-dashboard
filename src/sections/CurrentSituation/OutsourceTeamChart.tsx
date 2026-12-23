@@ -113,7 +113,7 @@ export function OutsourceTeamChart() {
         </div>
       </div>
       <div className={styles.legend}>
-        <span>Приток клиентов</span>
+        <span>Приток клиентов за день (схема)</span>
         <span>Условный конец рабочего дня</span>
       </div>
     </ChartContainer>

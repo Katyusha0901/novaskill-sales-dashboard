@@ -60,6 +60,7 @@ export function SalesFunnel() {
           <p>На {funnel.incoming.warm} обращений каждого типа</p>
         </div>
         <SegmentedControl
+          className={styles.filter}
           label="Тип воронки"
           options={options}
           value={filter}

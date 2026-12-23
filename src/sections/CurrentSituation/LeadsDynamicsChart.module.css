@@ -95,7 +95,7 @@
   color: var(--ink);
 }
 
-@container (max-width: 480px) {
+@container (max-width: 30rem) {
   .long {
     display: none;
   }
@@ -103,9 +103,9 @@
     display: inline;
   }
   .bands {
-    font-size: 0.8125rem;
+    font-size: min(0.8125rem, 6cqi);
   }
   .bands small {
-    font-size: 0.6875rem;
+    font-size: min(0.6875rem, 3.85cqi);
   }
 }

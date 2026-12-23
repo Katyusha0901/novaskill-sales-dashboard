@@ -1,6 +1,7 @@
 import styles from './SegmentedControl.module.css'
 
 interface SegmentedControlProps<T extends string | number> {
+  className?: string
   label: string
   options: readonly {
     value: T
@@ -12,13 +13,18 @@ interface SegmentedControlProps<T extends string | number> {
 }
 
 export function SegmentedControl<T extends string | number>({
+  className,
   label,
   options,
   value,
   onChange,
 }: SegmentedControlProps<T>) {
   return (
-    <div role="group" aria-label={label} className={styles.group}>
+    <div
+      role="group"
+      aria-label={label}
+      className={[styles.group, className].filter(Boolean).join(' ')}
+    >
       {options.map((option) => (
         <button
           key={option.value}

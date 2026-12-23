@@ -1,7 +1,26 @@
 .section {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--grid-gap);
+}
+
+@container (max-width: 30rem) {
+  .section .period {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .section .period button {
+    grid-column: span 2;
+    padding-inline: var(--space-1);
+    font-size: min(var(--small), 5.8cqi);
+  }
+
+  .section .period button:disabled {
+    grid-column: span 3;
+  }
 }
 
 .warm,

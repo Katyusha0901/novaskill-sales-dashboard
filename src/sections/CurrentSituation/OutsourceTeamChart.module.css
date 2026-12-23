@@ -4,7 +4,7 @@
 
 .plot {
   position: relative;
-  height: 270px;
+  height: 17rem;
   border-bottom: var(--border);
 }
 
@@ -29,6 +29,7 @@
 }
 
 .evening > * {
+  white-space: nowrap;
   position: relative;
   z-index: 1;
 }
@@ -57,6 +58,8 @@
 
 .stat {
   display: flex;
+  justify-content: center;
+  white-space: nowrap;
   gap: 5px;
   align-items: center;
   background: var(--surface);
@@ -76,7 +79,7 @@
 
 .stat svg {
   color: var(--accent);
-  grid-row: span 2;
+  flex: none;
 }
 
 .stat strong {
@@ -102,10 +105,8 @@
 }
 
 .legend,
-.legend span,
-.explanation {
+.legend span {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   color: var(--muted);
@@ -113,10 +114,12 @@
 }
 
 .legend {
+  flex-wrap: wrap;
   column-gap: var(--space-6);
 }
 
 .legend span::before {
+  flex: none;
   content: '';
   width: 20px;
   border-top: 3px solid var(--warm);
@@ -126,24 +129,7 @@
   border-top: 2px dashed var(--muted);
 }
 
-.explanation {
-  border-top: var(--border);
-  padding-top: var(--space-2);
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  align-items: start;
-}
-
-.explanation > span:first-child {
-  padding-top: var(--space-3);
-}
-
-.formula {
-  display: block;
-  margin-bottom: var(--space-2);
-}
-
-@container (max-width: 780px) {
+@container (max-width: 56rem) {
   .activity {
     width: 59%;
     left: 0;
@@ -152,7 +138,7 @@
 
   .stat {
     padding: var(--space-3);
-    gap: 0 var(--space-2);
+    gap: var(--space-1);
     font-size: 0.8125rem;
   }
 
@@ -161,9 +147,21 @@
   }
 }
 
-@container (max-width: 570px) {
+@container (max-width: 45rem) {
+  .stat {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 var(--space-2);
+  }
+
+  .stat svg {
+    grid-row: span 2;
+  }
+}
+
+@container (max-width: 34rem) {
   .plot {
-    height: 330px;
+    height: 18rem;
   }
 
   .activity {
@@ -177,34 +175,35 @@
   }
 
   .stat {
+    display: flex;
     padding: var(--space-2);
   }
 
   .evening {
-    font-size: 0.75rem;
+    font-size: min(0.75rem, 3.8cqi);
     padding-bottom: var(--space-3);
   }
 
   .evening strong {
-    font-size: 1.5rem;
+    font-size: min(1.5rem, 10cqi);
   }
 }
 
-@container (max-width: 370px) {
-  .evening {
-    font-size: 0.6875rem;
-  }
+@container (max-width: 23rem) {
   .stat svg {
     display: none;
   }
-  .stat {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
 }
 
-@media (max-width: 46rem) {
-  .explanation {
-    flex-wrap: wrap;
+@container (max-width: 18rem) {
+  .plot {
+    height: 21rem;
+  }
+  .stat {
+    flex-direction: column;
+    gap: 0;
+  }
+  .axis {
+    font-size: min(var(--small), 6cqi);
   }
 }

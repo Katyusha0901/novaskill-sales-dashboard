@@ -38,6 +38,7 @@ export function CurrentSituation() {
         title="Текущая ситуация"
         controls={
           <SegmentedControl
+            className={styles.period}
             label="Период"
             value={month}
             options={options}

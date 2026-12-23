@@ -1,4 +1,5 @@
 .funnel {
+  container-type: inline-size;
   composes: panel from '../../components/layout.module.css';
   display: grid;
   gap: var(--space-5);
@@ -108,15 +109,21 @@
   }
 }
 
-@media (max-width: 28rem) {
-  .funnel [role='group'] {
+@container (max-width: 26rem) {
+  .funnel .filter {
     display: grid;
     width: 100%;
     grid-template-columns: auto 1fr 1fr;
   }
 
-  .funnel [role='group'] button {
+  .funnel .filter button {
     padding-inline: var(--space-2);
     text-wrap: balance;
+  }
+}
+
+@container (max-width: 15rem) {
+  .funnel .filter {
+    grid-template-columns: 1fr;
   }
 }

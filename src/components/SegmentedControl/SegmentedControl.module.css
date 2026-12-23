@@ -42,3 +42,9 @@
 .group button:focus-visible {
   outline-offset: 1px;
 }
+
+@media (forced-colors: active) {
+  .group button[aria-pressed='true'] {
+    border: 2px solid Highlight;
+  }
+}

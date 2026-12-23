@@ -2,6 +2,18 @@ import { describe, expect, it } from 'vitest'
 import { calculateScenario, maxCapacityHours, staffingBaseline } from './staffing'
 
 describe('Модель собственного отдела', () => {
+  it('для каждой смены подбирает минимальный штат и сохраняет объём работы до округления', () => {
+    for (let n = 3; n <= 15; n++) {
+      const scenario = calculateScenario(n)
+      expect(scenario.loadHours * n).toBeCloseTo(48)
+      expect(scenario.capacityHours * (scenario.utilizationPercent / 100)).toBeCloseTo(48)
+      expect(scenario.capacityHours - scenario.differenceHours).toBe(48)
+      expect(scenario.weeklyShifts).toBe(n * 7)
+      expect(scenario.headcount * 5).toBeGreaterThanOrEqual(scenario.weeklyShifts)
+      expect((scenario.headcount - 1) * 5).toBeLessThan(scenario.weeklyShifts)
+    }
+  })
+
   it('сохраняет базовый штат независимо от выбранного сценария', () => {
     expect(calculateScenario(15).headcount).toBe(21)
     expect(staffingBaseline).toEqual({

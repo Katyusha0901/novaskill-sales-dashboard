@@ -15,7 +15,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.note,
 .comparison span {
   font-weight: 400;
   font-size: var(--small);
@@ -69,10 +68,6 @@
   background: var(--plot-highlight);
 }
 
-.comparison p {
-  margin-top: var(--space-4);
-}
-
 @media (max-width: 46rem) {
   .cards {
     grid-template-columns: minmax(0, 1fr);
@@ -93,8 +88,7 @@
     padding-inline: var(--space-2);
   }
 
-  .comparison caption,
-  .comparison p {
+  .comparison caption {
     padding-inline: var(--space-2);
   }
 

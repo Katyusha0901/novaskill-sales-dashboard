@@ -7,7 +7,7 @@ import styles from './StaffModeling.module.css'
 export function TeamComparison() {
   return (
     <div className={styles.comparison}>
-      <table aria-describedby="comparison-note">
+      <table>
         <caption>Сопоставление отделов</caption>
         <thead>
           <tr>

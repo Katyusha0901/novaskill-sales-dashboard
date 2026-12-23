@@ -3,6 +3,19 @@ import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
 import { App } from './App'
 
+it('связывает подписи, описания и элементы управления с существующими элементами отчёта', () => {
+  const { container } = render(<App />)
+
+  for (const attribute of ['aria-labelledby', 'aria-describedby', 'aria-controls']) {
+    for (const element of container.querySelectorAll(`[${attribute}]`)) {
+      const ids = element.getAttribute(attribute)!.trim().split(/\s+/)
+      for (const id of ids) {
+        expect(document.getElementById(id), `${attribute}="${id}"`).not.toBeNull()
+      }
+    }
+  }
+})
+
 it('показывает заголовок отчёта', () => {
   render(<App />)
 

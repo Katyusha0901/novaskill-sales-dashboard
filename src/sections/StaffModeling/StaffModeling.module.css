@@ -1,0 +1,108 @@
+.section,
+.baseline,
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.baseline {
+  margin-top: var(--space-3);
+  gap: var(--space-4);
+}
+
+.cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.note,
+.comparison span {
+  font-weight: 400;
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.comparison {
+  composes: panel from '../../components/layout.module.css';
+}
+
+.comparison table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  font-size: var(--small);
+}
+
+.comparison caption {
+  text-align: start;
+  font-size: var(--card-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-5);
+}
+
+.comparison th,
+.comparison td {
+  text-align: left;
+  border-bottom: var(--border);
+  padding: var(--space-4);
+  font-weight: 600;
+}
+
+.comparison thead {
+  background: var(--subtle);
+}
+
+.comparison thead span {
+  display: block;
+}
+
+.comparison td {
+  font-size: var(--body);
+}
+
+.comparison td:last-child {
+  color: var(--reserve);
+  background: var(--plot-highlight);
+}
+
+.comparison p {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 46rem) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .comparison td span {
+    display: block;
+  }
+
+  .comparison th,
+  .comparison td {
+    padding: var(--space-3) var(--space-1);
+  }
+}
+
+@media (max-width: 30rem) {
+  .comparison {
+    padding-inline: var(--space-2);
+  }
+
+  .comparison caption,
+  .comparison p {
+    padding-inline: var(--space-2);
+  }
+
+  .comparison table,
+  .comparison span {
+    font-size: 0.8125rem;
+  }
+
+  .comparison th:first-child {
+    width: 36%;
+  }
+}

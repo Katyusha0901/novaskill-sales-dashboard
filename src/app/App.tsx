@@ -1,6 +1,7 @@
 import { Header } from '../components/Header/Header'
 import { CurrentSituation } from '../sections/CurrentSituation/CurrentSituation'
 import { ProblemAnalysis } from '../sections/ProblemAnalysis/ProblemAnalysis'
+import { StaffModeling } from '../sections/StaffModeling/StaffModeling'
 import styles from './App.module.css'
 
 export function App() {
@@ -11,6 +12,7 @@ export function App() {
         <h1>Собственный отдел продаж</h1>
         <CurrentSituation />
         <ProblemAnalysis />
+        <StaffModeling />
       </main>
     </>
   )

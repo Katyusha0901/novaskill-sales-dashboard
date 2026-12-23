@@ -1,0 +1,7 @@
+.main {
+  composes: container from '../components/layout.module.css';
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-gap);
+  padding-block: clamp(24px, 3vw, 40px) var(--space-12);
+}

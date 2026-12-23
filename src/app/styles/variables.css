@@ -1,0 +1,57 @@
+:root {
+  --page: #f5f7fb;
+  --surface: #fff;
+  --ink: #15213a;
+  --muted: #55637b;
+  --line: #dde3ee;
+  --subtle: #eef2f8;
+  --accent: #3855df;
+  --accent-light: #748cff;
+  --accent-soft: #e9eeff;
+  --warm: #4263eb;
+  --hot: #008477;
+  --hot-soft: #e2f6f1;
+  --evening-soft: #fff1dd;
+  --plot-highlight: #f0f4ff;
+  --evening: #a65009;
+  --deficit: #bf3043;
+  --balance: #087650;
+  --reserve: #3053c9;
+
+  --font: 'Inter Variable', system-ui, sans-serif;
+  --title: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);
+  --section-title: clamp(1.375rem, 1.2rem + 0.85vw, 1.75rem);
+  --card-title: 1.125rem;
+  --body: 1rem;
+  --small: 0.875rem;
+  --metric: clamp(1.75rem, 1.25rem + 1.4vw, 2.25rem);
+  --tight: -0.035em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --content-width: 1200px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --panel-padding: clamp(16px, 2vw, 24px);
+  --grid-gap: clamp(12px, 1.6vw, 20px);
+  --section-gap: clamp(32px, 4vw, 48px);
+  --control-size: 44px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --border: 1px solid var(--line);
+  --shadow: 0 2px 5px rgb(23 40 82 / 4%);
+  --shadow-float: 0 6px 24px rgb(23 40 82 / 14%);
+  --transition: 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0s;
+  }
+}

@@ -1,0 +1,33 @@
+.root {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  font-size: var(--small);
+  font-weight: 450;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.root button {
+  display: grid;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  color: var(--muted);
+  border-radius: 50%;
+}
+
+.root button:hover,
+.root button[aria-expanded='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.content:not([hidden]) {
+  display: block;
+  max-width: 20rem;
+  padding: var(--space-3);
+  margin-top: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--subtle);
+}

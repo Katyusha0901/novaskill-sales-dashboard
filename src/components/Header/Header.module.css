@@ -1,0 +1,64 @@
+.header {
+  background: var(--surface);
+  border-bottom: var(--border);
+}
+
+.inner {
+  composes: container from '../layout.module.css';
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  row-gap: var(--space-2);
+  padding-block: var(--space-5);
+  font-size: var(--small);
+}
+
+.brand,
+.period {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.brand {
+  font-size: 1.375rem;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+}
+
+.brand svg {
+  color: var(--accent);
+}
+
+.description {
+  color: var(--muted);
+  border-inline-start: var(--border);
+  padding-inline-start: var(--space-5);
+  font-weight: 500;
+}
+
+.period {
+  margin-inline-start: auto;
+  font-weight: 550;
+}
+
+.period svg {
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  .inner {
+    column-gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+
+  .description {
+    padding-inline-start: var(--space-3);
+  }
+
+  .period {
+    width: 100%;
+    color: var(--muted);
+  }
+}

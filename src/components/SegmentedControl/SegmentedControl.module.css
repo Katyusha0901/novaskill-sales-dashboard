@@ -1,0 +1,44 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  padding: var(--space-1);
+  gap: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+}
+
+.group button {
+  flex: 1 0 auto;
+  min-height: var(--control-size);
+  min-width: var(--control-size);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--small);
+  font-weight: 550;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.group button:disabled {
+  color: var(--muted);
+  border: 1px dashed currentColor;
+}
+
+@media (hover: hover) {
+  .group button:enabled:hover {
+    background: var(--surface);
+  }
+}
+
+.group button[aria-pressed='true']:enabled {
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.group button:focus-visible {
+  outline-offset: 1px;
+}

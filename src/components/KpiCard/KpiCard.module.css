@@ -1,0 +1,42 @@
+.card {
+  composes: panel from '../layout.module.css';
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.label,
+.caption {
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 550;
+}
+
+.label svg {
+  display: block;
+}
+
+.value {
+  font-size: var(--metric);
+  font-weight: 700;
+  letter-spacing: var(--tight);
+  line-height: 1.15;
+}
+
+.value[data-tone='balance'] {
+  color: var(--balance);
+}
+
+.value[data-tone='deficit'] {
+  color: var(--deficit);
+}
+
+.value[data-tone='reserve'] {
+  color: var(--reserve);
+}
